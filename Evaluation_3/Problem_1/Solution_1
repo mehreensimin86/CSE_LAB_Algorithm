@@ -1,0 +1,44 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Job {
+    int id, deadline;
+    long long profit;
+};
+
+int main() {
+    int n;
+    if (!(cin >> n)) return 0;
+    vector<Job> jobs(n);
+    for (int i = 0; i < n; i++) {
+        jobs[i].id = i + 1;
+        cin >> jobs[i].deadline >> jobs[i].profit;
+    }
+
+    // beshi profit er job age
+    sort(jobs.begin(), jobs.end(), [](const Job& a, const Job& b) {
+        return a.profit > b.profit;
+    });
+
+    vector<int> slot(n + 1, 0);   // 0 mane khali
+    long long total = 0;
+
+    for (const Job& job : jobs) {
+        // deadline er moddhe sobcheye pores khali slot khujo
+        for (int t = min(n, job.deadline); t >= 1; t--) {
+            if (slot[t] == 0) {
+                slot[t] = job.id;
+                total += job.profit;
+                break;
+            }
+        }
+    }
+
+    cout << "Max Profit = " << total << endl;
+    cout << "Sequence:";
+    for (int t = 1; t <= n; t++)
+        if (slot[t] != 0) cout << " Job" << slot[t];
+    cout << endl;
+}
