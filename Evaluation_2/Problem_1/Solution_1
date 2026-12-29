@@ -1,24 +1,18 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
 
-int main(void) {
+int main() {
     int n, W;
-    if (scanf("%d %d", &n, &W) != 2) return 0;
-
-    /* dp[c] = capacity c te sorboccho value */
-    long long *dp = calloc(W + 1, sizeof(long long));
-    if (dp == NULL) return 1;
-
+    if (!(cin >> n >> W)) return 0;
+    vector<long long> dp(W + 1, 0);
     for (int i = 0; i < n; i++) {
         int wt;
         long long val;
-        scanf("%d %lld", &wt, &val);
-        for (int c = W; c >= wt; c--)     /* ulta loop: ek item ekbar */
-            if (dp[c - wt] + val > dp[c])
-                dp[c] = dp[c - wt] + val;
+        cin >> wt >> val;
+        for (int c = W; c >= wt; c--)
+            dp[c] = max(dp[c], dp[c - wt] + val);
     }
-
-    printf("%lld\n", dp[W]);
-    free(dp);
-    return 0;
+    cout << dp[W] << endl;
 }
